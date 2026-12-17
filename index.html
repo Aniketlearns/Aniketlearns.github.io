@@ -21,11 +21,13 @@ table{width:100%;border-collapse:collapse;background:var(--card)}
 th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
 th{width:30%}
 article{padding:16px 0;border-bottom:1px solid var(--line)}
+.sites{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.sites li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px}
 </style>
 </head>
 <body>
 <header>
-<nav><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<nav><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#websites">Websites</a><a href="#contact">Contact</a></nav>
 <h1>Aniket Singh</h1>
 <p>Python developer for web scraping, mobile scraping and data engineering. 5+ years of building extraction tools, ETL workflows and API integrations.</p>
 <a class="btn" href="https://github.com/Aniketlearns">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aniket-singh-43a83814a">LinkedIn</a><a class="btn" href="mailto:Aniketsingh00500@gmail.com">Email me</a>
@@ -49,6 +51,22 @@ article{padding:16px 0;border-bottom:1px solid var(--line)}
 <article><h3>E-commerce data collection</h3><p>Scrapers for global retail sites with validation, proxies and production support.</p></article>
 <article><h3>Data pipelines on Databricks</h3><p>Ingestion, transformation and validation workflows for business reporting.</p></article>
 <article><h3>FileDrop</h3><p>A small Flask app to upload and download files between devices.</p></article>
+
+<h2 id="websites">Websites I have worked on</h2>
+<ul class="sites" id="sites"></ul>
+<script>
+// Nayi website jodni ho toh is list mein naam add karein
+const websites = [
+  "DelhiDutyFree","WorldDutyFree","Heinemann","iShopChangi","Adani One","Deribit",
+  "Amazon","Flipkart","Zomato","Intersport","Lazada","Otto","Stadium",
+  "AutoZone","Costco","Wayfair","Wix","Spotify","Apple","LinkedIn (company data)"
+];
+for (const name of websites) {
+  const li = document.createElement("li");
+  li.textContent = name;
+  document.getElementById("sites").appendChild(li);
+}
+</script>
 
 <h2>Certifications and awards</h2>
 <p>Databricks: Data Engineer Associate, Data Analyst Associate, Generative AI Engineer Associate.</p>
