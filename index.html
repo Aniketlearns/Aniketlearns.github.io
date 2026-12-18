@@ -4,77 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aniket Singh | Python, Web &amp; Mobile Scraping, Databricks</title>
+<meta name="description" content="Aniket Singh, Python developer for web scraping, mobile scraping and data engineering.">
 <style>
-:root{--bg:#f3f6f8;--ink:#132a3a;--mute:#4d6475;--line:#c9d5de;--acc:#0b6e75;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1d27;--ink:#e6eef3;--mute:#9db2c0;--line:#2b4152;--acc:#57c4c8;--card:#162a37}}
+:root{--bg:#070b14;--ink:#e8eef7;--mute:#93a4ba;--a:#5eead4;--b:#8b7cf6;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-main,header,footer{max-width:820px;margin:auto;padding:28px 20px}
-h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;margin:30px 0 8px}
-h2{margin:36px 0 12px;font-size:1.5rem}
-h3{margin:0;font-size:1.1rem}
-p{margin:6px 0;color:var(--mute)}
-a{color:var(--acc)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-.btn{display:inline-block;border:2px solid var(--acc);border-radius:6px;padding:8px 16px;margin:14px 8px 0 0;text-decoration:none}
-table{width:100%;border-collapse:collapse;background:var(--card)}
-th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
-th{width:30%}
-article{padding:16px 0;border-bottom:1px solid var(--line)}
-.sites{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
-.sites li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.glow{position:fixed;z-index:0;width:60vmax;height:60vmax;border-radius:50%;filter:blur(120px);opacity:.18;pointer-events:none}
+.g1{background:var(--b);top:-20vmax;left:-15vmax}.g2{background:var(--a);bottom:-25vmax;right:-15vmax}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:6px;padding:12px;flex-wrap:wrap;backdrop-filter:blur(14px);background:rgba(7,11,20,.55);border-bottom:1px solid var(--line)}
+nav a{color:var(--mute);text-decoration:none;padding:6px 14px;border-radius:99px;font-size:.9rem;transition:.25s}
+nav a:hover{color:var(--ink);background:var(--glass)}
+section,header{position:relative;z-index:1;max-width:1000px;margin:auto;padding:90px 22px 30px}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.tag{color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(3rem,10vw,6.5rem);line-height:1;margin:14px 0;background:linear-gradient(120deg,#fff 20%,var(--a) 60%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;color:var(--mute);font-size:1.15rem}
+.btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:99px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);transition:.3s}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:#06101a;border:0;font-weight:600;box-shadow:0 10px 30px rgba(94,234,212,.25)}
+.btn:hover{transform:translateY(-4px)}
+h2{font-size:2rem;margin:0 0 22px}
+h2 span{color:var(--a);font-size:.9rem;letter-spacing:.15em;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;perspective:1000px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card:hover{box-shadow:0 30px 70px rgba(94,234,212,.12);border-color:rgba(94,234,212,.4)}
+.card h3{margin:0 0 8px;transform:translateZ(30px)}
+.card p{margin:6px 0;color:var(--mute);font-size:.95rem;transform:translateZ(15px)}
+.card b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;transform:translateZ(20px)}
+.chips i{font-style:normal;font-size:.85rem;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.line{border-left:2px solid var(--line);padding-left:20px;margin-left:6px}
+.line article{position:relative;padding-bottom:22px}
+.line article:before{content:"";position:absolute;left:-27px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a)}
+.line h3{margin:0}.line p{margin:4px 0;color:var(--mute)}
+details{border:1px solid var(--line);border-radius:14px;background:var(--glass);margin-bottom:10px;padding:12px 18px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin:10px 0 2px}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+footer{position:relative;z-index:1;text-align:center;padding:70px 20px 50px;color:var(--mute)}
+footer a{color:var(--a)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<nav><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#websites">Websites</a><a href="#contact">Contact</a></nav>
-<h1>Aniket Singh</h1>
-<p>Python developer for web scraping, mobile scraping and data engineering. 5+ years of building extraction tools, ETL workflows and API integrations.</p>
-<a class="btn" href="https://github.com/Aniketlearns">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aniket-singh-43a83814a">LinkedIn</a><a class="btn" href="mailto:Aniketsingh00500@gmail.com">Email me</a>
-</header>
-<main>
-<h2 id="skills">Skills</h2>
-<table>
-<tr><th>Web scraping</th><td>Scrapy, Selenium, Playwright, BeautifulSoup, Requests, XPath, proxy management, anti-bot handling</td></tr>
-<tr><th>Mobile</th><td>ADB, Appium, Appium Inspector, Android emulators, scrcpy, Charles Proxy</td></tr>
-<tr><th>Data</th><td>Databricks, SQL, ETL pipelines, Pandas, NumPy</td></tr>
-<tr><th>Backend and tools</th><td>Python, Flask, MySQL, MongoDB, SQLite, Docker, Git, PyTest</td></tr>
-</table>
+<canvas id="bg"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<nav><a href="#top">Home</a><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#cases">Case studies</a><a href="#websites">Platforms</a><a href="#contact">Contact</a></nav>
 
-<h2 id="work">Experience</h2>
-<article><h3>Senior Analyst, eClerx Services</h3><p>Senior Analyst since April 2026. Web scraping development for retail and technology clients, and a mobile scraping pilot.</p></article>
-<article><h3>YipitData work</h3><p>Built long-running crawlers for analyst teams and pulled invoices and billing data through APIs.</p></article>
+<header id="top">
+<div class="tag">Python · Web &amp; Mobile Scraping · Data Engineering</div>
+<h1>Aniket Singh</h1>
+<p class="lead">Senior Analyst with 5+ years of experience building scalable data extraction, ETL workflows and automation. Databricks certified.</p>
+<div class="btns"><a class="btn p" href="#cases">See my work</a><a class="btn" href="https://github.com/Aniketlearns">GitHub</a><a class="btn" href="https://www.linkedin.com/in/aniket-singh-43a83814a">LinkedIn</a><a class="btn" href="mailto:Aniketsingh00500@gmail.com">Email</a></div>
+</header>
+
+<section id="skills" class="rv"><h2><span>01</span>Skills</h2>
+<div class="grid tilt" id="skillGrid"></div></section>
+
+<section id="work" class="rv"><h2><span>02</span>Experience</h2>
+<div class="line">
+<article><h3>Senior Analyst, eClerx Services</h3><p>Apr 2026 to present. Web scraping development for retail and technology clients, and a mobile scraping pilot using ADB, Appium and emulators.</p></article>
+<article><h3>YipitData engagement</h3><p>Aug 2022 to Jun 2026. Built long-running crawlers for analyst teams and pulled billing data and documents through APIs.</p></article>
 <article><h3>Developer, Bytosoft</h3><p>Sep 2020 to Aug 2022. Led scraping and ETL projects with Scrapy and Selenium.</p></article>
 <article><h3>Developer, Engineer Point IT Solution</h3><p>Aug 2019 to Aug 2020. Data processing, documentation and client support.</p></article>
+</div></section>
 
-<h2 id="projects">Projects</h2>
-<article><h3>E-commerce data collection</h3><p>Scrapers for global retail sites with validation, proxies and production support.</p></article>
-<article><h3>Data pipelines on Databricks</h3><p>Ingestion, transformation and validation workflows for business reporting.</p></article>
-<article><h3>FileDrop</h3><p>A small Flask app to upload and download files between devices.</p></article>
+<section id="cases" class="rv"><h2><span>03</span>Problems our team solved</h2>
+<div class="grid tilt" id="caseGrid"></div></section>
 
-<h2 id="websites">Websites I have worked on</h2>
-<ul class="sites" id="sites"></ul>
+<section id="websites" class="rv"><h2><span>04</span>Platforms I have worked on</h2><div id="plat"></div></section>
+
+<section class="rv"><h2><span>05</span>Certifications and education</h2>
+<div class="grid tilt">
+<div class="card"><h3>Databricks</h3><p>Data Engineer Associate</p><p>Data Analyst Associate</p><p>Generative AI Engineer Associate</p></div>
+<div class="card"><h3>Award</h3><p>eClerx Super Achiever Award, 2026</p></div>
+<div class="card"><h3>Education</h3><p>MCA, AKTU Lucknow (2016 to 2018)</p><p>BCA, MGKVP Varanasi (2013 to 2016)</p></div>
+</div></section>
+
+<footer id="contact"><h2>Let’s talk</h2><p><a href="mailto:Aniketsingh00500@gmail.com">Aniketsingh00500@gmail.com</a></p><p>© Aniket Singh</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// Nayi website jodni ho toh is list mein naam add karein
-const websites = [
-  "DelhiDutyFree","WorldDutyFree","Heinemann","iShopChangi","Adani One","Deribit",
-  "Amazon","Flipkart","Zomato","Intersport","Lazada","Otto","Stadium",
-  "AutoZone","Costco","Wayfair","Wix","Spotify","Apple","LinkedIn (company data)"
-];
-for (const name of websites) {
-  const li = document.createElement("li");
-  li.textContent = name;
-  document.getElementById("sites").appendChild(li);
+const skills={"Web scraping":["Scrapy","Selenium","Playwright","BeautifulSoup","Requests","XPath","Proxy management","Anti-bot handling"],
+"Mobile":["ADB","Appium","Appium Inspector","Android emulators","scrcpy","Charles Proxy"],
+"Data":["Databricks","SQL","ETL pipelines","Pandas","NumPy"],
+"Backend and tools":["Python","Flask","MySQL","MongoDB","SQLite","Docker","Git","PyTest"]};
+const cases=[["Worked in testing, failed in production","Production ran many parallel workers, unlike the single-worker test run.","Traced the failures to concurrency, tuned the worker count and monitored the success rate."],
+["Browser scraper was very slow","The page waited with no time limit for all network activity to stop.","Switched to a lighter page-load condition and removed the unlimited timeout."],
+["Blank page in an automated browser","Browser rendering returned no usable content.","Inspected network traffic and found an API that supplied the same data."],
+["Bulk data writes were failing","Too much data was sent to the streaming service at once.","Suggested fewer columns, smaller batches and a higher throughput limit."],
+["Queued items seemed to be missing","Sent request counts looked far lower than queued counts.","Found the counting query used the wrong criterion; nothing was lost."]];
+const plat={"Consumer electronics":"Acer, ASUS, Best Buy, Cdiscount, Dell, Electro Depot, Fnac Darty, Harvey Norman, HP, Lenovo, MediaMarktSaturn, Microsoft, P.C. Richard & Son, Power, PcComponentes, Samsung",
+"E-commerce and retail":"Amazon, Big Lots, Costco, eBay, Etsy, Flipkart, Harbor Freight, Heinemann, HSN, IKEA, Intersport, Joybuy, Lazada, Macy’s, Mercari, Mercado Libre, Otto, QVC, Rural King, Stadium, Tokopedia, Walmart, Wayfair",
+"Automotive":"AutoTrader, AutoZone, Avis, Carfax, CarGurus, CarMax, Cars.com, Carvana, Copart, IAAI, Impact Auto, NHTSA, Ritchie Bros., Salvage Reseller, Synetiq, Tesla",
+"Fashion and beauty":"Adidas, DTLR, Hibbett, Lululemon, Netshoes, Saks OFF 5TH, SHEIN, The North Face, Timberland, Ulta Beauty, Vans",
+"Food delivery":"Chipotle, Deliveroo, DoorDash, Glovo, Just Eat, Toast, Zomato",
+"Travel, real estate and lifestyle":"Adani One, Airbnb, Booking.com, D.R. Horton, DelhiDutyFree, iShopChangi, Planet Fitness, Trip.com, WorldDutyFree, Zillow",
+"Finance and market data":"Coinbase, Deribit, Kalshi, Kraken, Seeking Alpha, Yahoo Finance",
+"SaaS, social and entertainment":"Apple, CoreWeave, Expensify, G2, LinkedIn, Netflix, Pinterest, Roblox, SignalHire, Spotify, Wix, Xiaohongshu",
+"Other":"Barcode Lookup, Chewy, IMEI Check"};
+const $=s=>document.querySelector(s);
+$("#skillGrid").innerHTML=Object.entries(skills).map(([k,v])=>`<div class="card"><h3>${k}</h3><div class="chips">${v.map(x=>`<i>${x}</i>`).join("")}</div></div>`).join("");
+$("#caseGrid").innerHTML=cases.map(c=>`<div class="card"><h3>${c[0]}</h3><p><b>Problem:</b> ${c[1]}</p><p><b>Fix:</b> ${c[2]}</p></div>`).join("");
+$("#plat").innerHTML=Object.entries(plat).map(([k,v])=>`<details><summary>${k} (${v.split(", ").length})</summary><p>${v.replace(/&/g,"&amp;")}</p></details>`).join("");
+
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// 3D tilt on cards
+document.querySelectorAll(".tilt").forEach(g=>g.addEventListener("mousemove",e=>{
+ const c=e.target.closest(".card");if(!c||still)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`;}));
+document.querySelectorAll(".tilt").forEach(g=>g.addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(c)c.style.transform="";}));
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// three.js background
+if(window.THREE){
+ const cv=$("#bg"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,100);C.position.z=7;
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),new THREE.MeshBasicMaterial({color:0x5eead4,wireframe:true,transparent:true,opacity:.35}));
+ const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(3.2,2),new THREE.MeshBasicMaterial({color:0x8b7cf6,wireframe:true,transparent:true,opacity:.12}));
+ const n=900,pos=new Float32Array(n*3);
+ for(let i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*26;
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xaec6ff,size:.05,transparent:true,opacity:.7}));
+ const grp=new THREE.Group();grp.add(core,shell);S.add(grp,pts);
+ let mx=0,my=0;
+ addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();grp.position.x=innerWidth>800?2.6:0}
+ addEventListener("resize",size);size();
+ (function loop(){
+  const sy=scrollY/innerHeight;
+  if(!still){core.rotation.y+=.003;core.rotation.x+=.0015;shell.rotation.y-=.002;pts.rotation.y+=.0004}
+  grp.rotation.x+=((my*.8+sy*.4)-grp.rotation.x+0)*.03;
+  C.position.x+=(mx*1.2-C.position.x)*.04;C.position.y+=(-my*.8-C.position.y)*.04;C.lookAt(0,0,0);
+  grp.position.y=sy*1.2;
+  R.render(S,C);requestAnimationFrame(loop);})();
 }
 </script>
-
-<h2>Certifications and awards</h2>
-<p>Databricks: Data Engineer Associate, Data Analyst Associate, Generative AI Engineer Associate.</p>
-<p>eClerx Super Achiever Award, 2026.</p>
-
-<h2>Education</h2>
-<p>MCA, AKTU Lucknow (2016 to 2018). BCA, MGKVP Varanasi (2013 to 2016).</p>
-</main>
-<footer id="contact"><h2>Contact</h2><p><a href="mailto:Aniketsingh00500@gmail.com">Aniketsingh00500@gmail.com</a></p></footer>
 </body>
 </html>
