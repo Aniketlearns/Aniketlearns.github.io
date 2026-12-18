@@ -85,7 +85,7 @@ footer a{color:var(--a)}
 <div class="card"><h3>6. Validate and monitor</h3><p>Check counts and logs so silent data loss gets caught early.</p></div>
 </div></section>
 
-<section id="websites" class="rv"><h2><span>05</span>Platforms I have worked on</h2><div id="plat"></div></section>
+<section id="websites" class="rv"><h2><span>05</span>Platforms worked with</h2><div id="plat"></div></section>
 
 <section class="rv"><h2><span>06</span>Certifications and education</h2>
 <div class="grid tilt">
@@ -103,37 +103,37 @@ const skills={"Web scraping":["Scrapy","Selenium","Playwright","BeautifulSoup","
 "Data":["Databricks","SQL","ETL pipelines","Pandas","NumPy"],
 "Backend and tools":["Python","Flask","MySQL","MongoDB","SQLite","Docker","Git","PyTest"]};
 const cases=[
-["Scraping","API missing on the first page load","The endpoint with the data appeared only on the 2nd or 3rd page of results.","Data calls were triggered by later pagination, not the first load.","Compared network calls across pages and called the paginated endpoint directly."],
-["Scraping","Late-loading data API","The API fired only after the whole page finished loading.","Data was requested by client-side code after hydration.","Rendered the page and captured the network response once loaded, instead of fixed waits."],
-["Scraping","Sessions that expire mid-run","The first 50 to 100 requests worked, then auth errors and empty JSON began.","Short-lived cookies and tokens expired during long runs.","Added session refresh with limited retries and backoff, after testing how long a session stays valid."],
-["Scraping","Extraction fallback ladder","The API lacked the data and the markup was inconsistent.","Sites expose data in different layers.","Tried API, then DOM selectors, then regex on embedded data, then full rendering as the last resort."],
-["Scraping","Selectors that broke overnight","A selector that worked yesterday returned nothing, or only half of a title.","Builds changed hashed class names and split text across nested tags.","Used partial attribute matches and full-node text extraction instead of exact classes."],
-["Scraping","Embedded state JSON with many variants","Page data held several product variants packed together.","The default variant differed from the selected one.","Parsed safely and used a helper to pick the variant by ID, then checked it against the visible page."],
-["Scraping","Product URLs that cannot be listed","Some sites exposed no crawlable product list.","The catalog was reachable only through sitemaps.","Built the URL list from sitemaps, including compressed XML files."],
-["Scraping","Fine in testing, throttled in production","Test runs passed, but many parallel workers triggered rate limits.","Burst traffic on one host and a different environment from testing.","Set per-domain concurrency, added backoff with jitter and tuned worker counts while watching success rates."],
-["Scraping","Slow browser-based scraper","Pages took very long to render.","The page waited with no time limit for all network activity to stop.","Used a lighter page-load condition, a sane timeout and skipped images and fonts."],
-["Data engineering","200 OK, but no data","Requests succeeded, yet price and title came back empty.","A challenge page or an empty shell was returned instead of the product page.","Validated data presence and page markers, and kept real out-of-stock separate from parser or block failures."],
-["Data engineering","Duplicates and silent cutoffs","A catalog showed 450 reviews but ingestion stopped at 180 or repeated rows.","Page limits were capped and sorting shifted offsets between runs.","Deduplicated by unique ID, stopped when a page gave no new IDs and used cursors where available."],
-["Data engineering","Large queries timing out","Huge queries and big batches overloaded the database and streaming layers.","Too much data per request.","Split queries into chunks of about 100k rows, used fewer columns and smaller batches."],
-["Data engineering","Database outage during a run","The pipeline could not read its input list when the connection failed.","The data platform was temporarily unreachable.","Added a fallback: export the input once as a CSV and load it until the connection recovered."],
-["Data engineering","Queue counts that looked wrong","Sent request counts looked far lower than queued counts.","A failure in step one stopped step two, and the count query used step two.","Traced the logs, counted at the right stage and confirmed that nothing was lost."]];
-const plat={"Consumer electronics":"Acer, ASUS, Best Buy, Cdiscount, Dell, Electro Depot, Fnac Darty, Harvey Norman, HP, Lenovo, MediaMarktSaturn, Microsoft, P.C. Richard & Son, Power, PcComponentes, Samsung",
-"E-commerce and retail":"Amazon, Big Lots, Costco, eBay, Etsy, Flipkart, Harbor Freight, Heinemann, HSN, IKEA, Intersport, Joybuy, Lazada, Macy’s, Mercari, Mercado Libre, Otto, QVC, Rural King, Stadium, Tokopedia, Walmart, Wayfair",
-"Automotive":"AutoTrader, AutoZone, Avis, Carfax, CarGurus, CarMax, Cars.com, Carvana, Copart, IAAI, Impact Auto, NHTSA, Ritchie Bros., Salvage Reseller, Synetiq, Tesla",
-"Fashion and beauty":"Adidas, DTLR, Hibbett, Lululemon, Netshoes, Saks OFF 5TH, SHEIN, The North Face, Timberland, Ulta Beauty, Vans",
-"Food delivery":"Chipotle, Deliveroo, DoorDash, Glovo, Just Eat, Toast, Zomato",
-"Travel, real estate and lifestyle":"Adani One, Airbnb, Booking.com, D.R. Horton, DelhiDutyFree, iShopChangi, Planet Fitness, Trip.com, WorldDutyFree, Zillow",
-"Finance and market data":"Coinbase, Deribit, Kalshi, Kraken, Seeking Alpha, Yahoo Finance",
-"SaaS, social and entertainment":"Apple, CoreWeave, Expensify, G2, LinkedIn, Netflix, Pinterest, Roblox, SignalHire, Spotify, Wix, Xiaohongshu",
-"Other":"Barcode Lookup, Chewy, IMEI Check"};
+["Scraping","API missing on the first page load","The endpoint with the data appeared only on the 2nd or 3rd page of results."],
+["Scraping","Late-loading data API","The API fired only after the whole page finished loading."],
+["Scraping","Sessions that expire mid-run","The first 50 to 100 requests worked, then auth errors and empty JSON began."],
+["Scraping","Extraction fallback ladder","The API lacked the data and the markup was inconsistent."],
+["Scraping","Selectors that broke overnight","A selector that worked yesterday returned nothing, or only half of a title."],
+["Scraping","Embedded state JSON with many variants","Page data held several product variants packed together."],
+["Scraping","Product URLs that cannot be listed","Some sites exposed no crawlable product list."],
+["Scraping","Fine in testing, throttled in production","Test runs passed, but many parallel workers triggered rate limits."],
+["Scraping","Slow browser-based scraper","Pages took very long to render."],
+["Data engineering","200 OK, but no data","Requests succeeded, yet price and title came back empty."],
+["Data engineering","Duplicates and silent cutoffs","A catalog showed 450 reviews but ingestion stopped at 180 or repeated rows."],
+["Data engineering","Large queries timing out","Huge queries and big batches overloaded the database and streaming layers."],
+["Data engineering","Database outage during a run","The pipeline could not read its input list when the connection failed."],
+["Data engineering","Queue counts that looked wrong","Sent request counts looked far lower than queued counts."]];
+const plat={"Consumer electronics":16,
+"E-commerce and retail":23,
+"Automotive":16,
+"Fashion and beauty":11,
+"Food delivery":7,
+"Travel, real estate and lifestyle":10,
+"Finance and market data":6,
+"SaaS, social and entertainment":12,
+"Other":3};
 const $=s=>document.querySelector(s);
 $("#skillGrid").innerHTML=Object.entries(skills).map(([k,v])=>`<div class="card"><h3>${k}</h3><div class="chips">${v.map(x=>`<i>${x}</i>`).join("")}</div></div>`).join("");
-function showCases(f){$("#caseGrid").innerHTML=cases.filter(c=>f==="All"||c[0]===f).map(c=>`<div class="card"><h3>${c[1]}</h3><p><b>Problem:</b> ${c[2]}</p><p><b>Root cause:</b> ${c[3]}</p><p><b>Fix:</b> ${c[4]}</p></div>`).join("");
+function showCases(f){$("#caseGrid").innerHTML=cases.filter(c=>f==="All"||c[0]===f).map(c=>`<div class="card"><h3>${c[1]}</h3><p><b>Problem:</b> ${c[2]}</p><p><b>Fix and root cause:</b> <a href="mailto:Aniketsingh00500@gmail.com?subject=Case%20study%20details" style="color:var(--a)">available on request</a></p></div>`).join("");
 document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.textContent===f));}
 $("#tabs").innerHTML=["All","Scraping","Data engineering"].map(t=>`<button>${t}</button>`).join("");
 $("#tabs").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")showCases(e.target.textContent)});
 showCases("All");
-$("#plat").innerHTML=Object.entries(plat).map(([k,v])=>`<details><summary>${k} (${v.split(", ").length})</summary><p>${v.replace(/&/g,"&amp;")}</p></details>`).join("");
+$("#plat").innerHTML=`<div class="grid tilt">${Object.entries(plat).map(([k,v])=>`<div class="card"><h3>${k}</h3><p><b>${v}</b> platforms</p></div>`).join("")}</div><p class="sub" style="margin-top:16px">${Object.values(plat).reduce((a,b)=>a+b,0)}+ platforms in total. Names shared on request.</p>`;
 
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // 3D tilt on cards
